@@ -1,0 +1,6 @@
+{
+  "gui.pefueljei.category.portable_engine_fuel": "Portable Engine Fuel",
+  "gui.pefueljei.burn_time.bucket": "%s per bucket (%s ticks)",
+  "gui.pefueljei.burn_time.item": "%s per item (%s ticks)",
+  "gui.pefueljei.superheated": "Superheated — double speed"
+}

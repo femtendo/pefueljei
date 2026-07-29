@@ -1,0 +1,96 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.142'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+// ---------------------------------------------------------------------------
+// Pack jars we compile against, read out of the instance's mods/ folder.
+// All compileOnly: JEI and portable_engine_liquid_fuel are optional at runtime
+// and every reference to them sits behind a ModList / plugin-load guard.
+// ---------------------------------------------------------------------------
+def packMods = file(pack_mods_dir)
+
+def jeiJar    = new File(packMods, 'jei-1.21.1-neoforge-19.39.0.372.jar')
+def createJar = new File(packMods, 'create-1.21.1-6.0.10.jar')
+def pelfJar   = new File(packMods, 'portable_engine_liquid_fuel-2.0.0-neoforge-1.21.1.jar')
+
+// Create ships Ponder (which contains net.createmod.catnip), Flywheel and
+// Registrate as jar-in-jar; javac needs them to close the supertype graph of
+// anything it touches in Create. Extract rather than vendoring copies.
+def jijDir = layout.buildDirectory.dir('createJij')
+
+tasks.register('extractCreateJij', Copy) {
+    from(zipTree(createJar)) {
+        include 'META-INF/jarjar/*.jar'
+    }
+    eachFile { it.path = it.name }
+    includeEmptyDirs = false
+    into jijDir
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        pefueljei {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly files(jeiJar)
+    compileOnly files(createJar)
+    compileOnly files(pelfJar)
+    compileOnly fileTree(jijDir) { include '*.jar' }
+
+    runtimeOnly files(jeiJar)
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('compileJava') {
+    dependsOn 'extractCreateJij'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Pack jars are compiled against APIs we do not fully resolve; missing
+    // annotation classes from optional deps are not actionable here.
+    options.compilerArgs << '-Xlint:-classfile' << '-nowarn'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [mod_version: mod_version]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}

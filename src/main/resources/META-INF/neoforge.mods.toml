@@ -1,0 +1,74 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "pefueljei"
+version = "${mod_version}"
+displayName = "Portable Engine Fuel (JEI)"
+authors = "Warships pack"
+description = '''
+Adds a "Portable Engine Fuel" tab to JEI listing every fuel the Create:
+Aeronautics Portable Engine accepts, with the burn time it really gets.
+
+Liquid fuels come from portable_engine_liquid_fuel's data maps, run through the
+same truncating arithmetic its mixin uses, so the tab never claims a burn time
+the engine will not honour. Item fuels come from the smelting burn time the
+engine itself reads. Neither data map is synced, so the server sends the table
+to clients on login and on /reload - install this on the server as well as the
+client.
+'''
+
+# --- Required -------------------------------------------------------------
+
+[[dependencies.pefueljei]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pefueljei]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+# Create owns the superheated blaze burner fuel data map, which is what decides
+# whether an item fuel runs the engine superheated.
+[[dependencies.pefueljei]]
+modId = "create"
+type = "required"
+versionRange = "[6.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Create Simulated - nested inside create-aeronautics-bundled, owns the Portable
+# Engine itself. Nothing to show without it.
+[[dependencies.pefueljei]]
+modId = "simulated"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# --- Optional -------------------------------------------------------------
+
+# The tab is only visible with JEI, but the server half of this mod runs fine
+# without it.
+[[dependencies.pefueljei]]
+modId = "jei"
+type = "optional"
+versionRange = "[19,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Absent -> the tab lists item fuels only, no crash. Its data maps are read
+# behind a ModList guard.
+[[dependencies.pefueljei]]
+modId = "portable_engine_liquid_fuel"
+type = "optional"
+versionRange = "[2.0,)"
+ordering = "AFTER"
+side = "BOTH"
