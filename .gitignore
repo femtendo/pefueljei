@@ -1,0 +1,38 @@
+# --- Build output -----------------------------------------------------------
+build/
+out/
+bin/
+*.class
+
+# --- Gradle -----------------------------------------------------------------
+.gradle/
+gradle-app.setting
+.gradletasknamecache
+local.properties
+
+# --- Jars -------------------------------------------------------------------
+# Nothing binary belongs in this repo: not pack jars, not built artifacts, not
+# decompiled sources. The Gradle wrapper jar is the one intentional exception -
+# it is small and the wrapper is useless without it.
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- Dev runtime (ModDevGradle runClient/runServer) --------------------------
+run/
+runs/
+runtime/
+logs/
+crash-reports/
+
+# --- Editors / OS -----------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.eclipse/
+*.launch
+.DS_Store
