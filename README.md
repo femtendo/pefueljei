@@ -57,11 +57,11 @@ A hand-written fuel list would advertise burn times the engine never delivers. `
 | Fluids | the `portable_engine_liquid_fuel:fluid/engine_fuel` and `super_engine_fuel` data maps, `super_engine_fuel` winning | the entry came from `super_engine_fuel` |
 | Items | `ItemStack.getBurnTime(SMELTING)` — the same value `PortableEngineInventory.canInsertItem` and `getNextBurnTime` read | Create's `superheated_blaze_burner_fuels` has an entry |
 
-## Screenshots
+## Screenshot
 
-<!-- screenshot: the Portable Engine Fuel tab in JEI -->
+![The Portable Engine Fuel tab in JEI, showing liquid fuels with their burn times per bucket](https://i.imgur.com/dta2fn8.png)
 
-Screenshots coming soon.
+The engine catalysts run down the left edge, so the tab opens from whichever colour you happen to be holding.
 
 ## Installation
 
